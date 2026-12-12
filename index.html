@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Миксы</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="eyebrow">ЛИЧНАЯ БИБЛИОТЕКА</div><h1>Миксы<span id="count">0</span></h1></div><button id="openImport" class="primary">＋ Загрузить</button></header>
+<main>
+<section class="panel inventory">
+ <div class="section-head"><div><h2>Что есть?</h2><p>Отметь доступные вкусы — покажу подходящие миксы.</p></div><button class="text-btn" id="clearInventory">Сбросить</button></div>
+ <input id="inventorySearch" class="search" placeholder="Найти вкус…" autocomplete="off">
+ <div id="inventoryChips" class="chips"></div>
+ <div class="selected-line"><span id="selectedCount">Ничего не выбрано</span><button id="selectAll" class="text-btn">Выбрать всё</button></div>
+</section>
+<section class="filters">
+ <label>Основа микса<select id="baseFilter"><option value="">Любая основа</option></select></label>
+ <label>Показать<select id="mode"><option value="possible">Можно сделать</option><option value="all">Все миксы</option></select></label>
+</section>
+<div class="results-head"><h2>Подходящие миксы</h2><span id="resultCount">0</span></div>
+<div id="mixList" class="mix-list"></div>
+</main>
+<nav class="bottom"><button class="active" id="tabMixes">Миксы</button><button id="tabBases">Основы</button></nav>
+<dialog id="importDialog">
+ <div class="dialog-head"><div><div class="eyebrow">БЫСТРОЕ ДОБАВЛЕНИЕ</div><h2>Загрузить миксы</h2></div><button class="close" data-close>×</button></div>
+ <p class="hint">Каждая строка — отдельный микс. Ингредиенты разделяй запятыми или плюсом. Точку с запятой тоже можно использовать.</p>
+ <textarea id="importText" placeholder="малина, яблоко, мята&#10;апельсин, корица&#10;виноград + лёд + мята"></textarea>
+ <div class="dialog-actions"><span id="importStatus">Повторы автоматически объединяются.</span><button id="importButton" class="primary">Добавить миксы</button></div>
+</dialog>
+<dialog id="basesDialog">
+ <div class="dialog-head"><div><div class="eyebrow">КАТЕГОРИИ</div><h2>Основы миксов</h2></div><button class="close" data-close>×</button></div>
+ <p class="hint">Создай основы (например, «Мята», «Ягодная», «Цитрус») и назначай их миксам.</p>
+ <div class="inline-form"><input id="newBase" placeholder="Название основы"><button id="addBase" class="primary">Добавить</button></div>
+ <div id="baseManage" class="base-manage"></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>
